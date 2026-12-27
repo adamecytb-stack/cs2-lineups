@@ -12,7 +12,7 @@
   .round { width: 44px; height: 44px; }
   #lu-title { flex: 1; min-width: 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
   #lu-kinds { margin: 0; } #lu-kinds button { justify-content: center; gap: 4px; min-height: 38px; padding: 0 7px; }
-  [data-screen=maps] #lu-back, [data-screen=map] #lu-search, .lu-above { display: none; }
+  [data-screen=maps] #lu-back, [data-screen=map] #lu-search, .to-sky { display: none; }
   #lu-search { flex: 1; width: auto; } #lu-search:focus-within { width: auto; } #lu-find { font-size: 16px; }
   #lineups > #lu-found { position: fixed; left: 10px; right: 10px; top: 70px; width: auto; max-height: calc(100dvh - 80px); border-radius: 26px; background: #161d33; -webkit-backdrop-filter: none; backdrop-filter: none; }
   #lu-maps { gap: 12px; padding-bottom: 20px; } .lu-pick { padding: 12px 10px 10px; border-radius: 30px; }
@@ -25,5 +25,7 @@
   #lu-frame { flex: 0 0 min(100vw - 20px, 48dvh); width: 100%; } #lu-side { flex: 1 1 0; }
 }
 @media (max-height: 520px) and (orientation: landscape) { .lu-body { flex-direction: row; } #lu-side { flex: none; width: 46vw; } }
+/* Short phones: the list matters more than the hint above it. */
+@media (max-width: 720px) and (max-height: 740px) { #lu-panel .lu-hint:has(+ .lu-list) { display: none; } }
 /* Upright, the video keeps its whole picture. */
 @media (max-aspect-ratio: 1) { .lu-cinema video { object-fit: contain; } .lu-say { bottom: 12%; padding: 12px 20px 14px; } .lu-say small { font-size: 14px; } }

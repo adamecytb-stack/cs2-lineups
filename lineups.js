@@ -293,7 +293,7 @@ function fillSide(list) {
   dl.append(el('dt', '', 'Stand'), el('dd', '', l.i ? `${walks(l) ? 'Start on' : 'Right on'} ${spawnName(l.i)}.${l.s ? ' ' + l.s : ''}` : l.s || 'On the white dot on the map.'), el('dt', '', 'Aim'), el('dd', '', l.t || (lu.photos.has(l.id) ? 'Put your crosshair where the photo shows it.' : 'The photo will show it.')));
   const tips = [walks(l) && (thrown ? `Keep your mouse still while you walk from picture ${no(1)} to picture ${no(2)}.` : 'The picture shows the start. Keep your mouse still while you walk.'), l.m === 'step' && l.j && 'Small step: tap W and jump throw right after.', l.u && 'The original leaves out how to jump. The lineups next to it use a small step, so try that first.'].filter(Boolean);
   if (tips.length) dl.append(el('dt', '', 'Tip'), el('dd', '', tips.join(' ')));
-  const above = el('button', 'lu-above'); above.append(icon('i-find'), sky.on ? 'Back to the map' : 'See it from above'); above.onclick = () => { if (sky.on) sky.close(); else sky.open(); drawLineups(); };
+  const above = el('button', 'lu-above to-sky'); above.append(icon('i-find'), sky.on ? 'Back to the map' : 'See it from above'); above.onclick = () => { if (sky.on) sky.close(); else sky.open(); drawLineups(); };
   box.append(head); if (lu.videos.has(l.id)) { const v = el('button', 'lu-above'); v.append(icon('i-play'), 'Watch it again'); v.onclick = () => cinema.play(l.id); box.append(v); }
   if (sky.can()) box.append(above); box.append(shots, chips, dl);
   if (lu.group?.list.length > 1) {

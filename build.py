@@ -22,6 +22,7 @@ js = swap(read(PUB, 'lineups.js'), [
 ])
 # Smaller bubbles and names on a phone, so they need less room between them. The sizes are in site.css.
 js = swap(js, [
+    ("const above = el('button', 'lu-above');", "const above = el('button', 'lu-above to-sky');"),
     ("near = 30 / size", "near = 30 * tight(.76) / size"), ("return spread(out, 47 / size, 24 / size);", "return spread(out, 47 * tight(.76) / size, 24 * tight(.76) / size);"),
     ("45 / size, 23 / size)", "45 * tight(.76) / size, 23 * tight(.76) / size)"), (" / size / 2, h = 17 / size", " * tight(.82) / size / 2, h = 17 * tight(.82) / size"),
 ])
