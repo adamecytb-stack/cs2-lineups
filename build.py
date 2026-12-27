@@ -20,7 +20,12 @@ js = swap(read(PUB, 'lineups.js'), [
     ("musicEl.querySelector('.open').addEventListener('click', () => { if (luEl.classList.contains('on')) lineups(false); });\n", ""),
     ("// Spotify without leaving the lineups: the same player, opened from its own button.\n", ""),
 ])
-write('lineups.js', local(js))
+# Smaller bubbles and names on a phone, so they need less room between them. The sizes are in site.css.
+js = swap(js, [
+    ("near = 30 / size", "near = 30 * tight(.76) / size"), ("return spread(out, 47 / size, 24 / size);", "return spread(out, 47 * tight(.76) / size, 24 * tight(.76) / size);"),
+    ("45 / size, 23 / size)", "45 * tight(.76) / size, 23 * tight(.76) / size)"), (" / size / 2, h = 17 / size", " * tight(.82) / size / 2, h = 17 * tight(.82) / size"),
+])
+write('lineups.js', "const tight = k => matchMedia('(max-width: 720px), (max-height: 520px)').matches ? k : 1;\n" + local(js))
 view = read(PUB, 'view.js'); slide = re.search(r'function slideTo\(box\) \{.*?\n\}\n', view, re.S).group(0)
 write('app.js', "// The few helpers the lineups need.\nconst $ = s => document.querySelector(s);\nconst calm = matchMedia('(prefers-reduced-motion: reduce)');\nconst anim = (x, frames, ms, more) => calm.matches ? null : x.animate(frames, { duration: ms, easing: 'cubic-bezier(.32,.72,0,1)', ...more });\n" + slide)
 

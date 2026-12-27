@@ -1,13 +1,29 @@
 /* On its own page the lineups are the whole screen. */
 #lineups { background: radial-gradient(120% 90% at 50% 0, #1c2742, #0b0d16 70%); border-radius: 0 !important; -webkit-backdrop-filter: none; backdrop-filter: none; padding-bottom: max(20px, env(safe-area-inset-bottom)); }
 .view { height: 100dvh; }
+#lineups > #lu-glow { position: fixed; }
+/* The maps page scrolls when the maps do not fit. */
+#lineups[data-screen=maps] { overflow-y: auto; } #lineups[data-screen=maps] > :is(header, .lu-ask, #lu-maps) { flex: none; }
 [data-screen=maps] #lu-back { visibility: hidden; }
-/* Phones: the video keeps its whole picture when you hold the phone upright. */
-@media (max-aspect-ratio: 1) { .lu-cinema video { object-fit: contain; } .lu-say { bottom: 12%; padding: 12px 20px 14px; } .lu-say small { font-size: 14px; } }
-@media (max-width: 720px) {
-  #lineups { padding: 10px 10px max(10px, env(safe-area-inset-bottom)); gap: 10px; }
-  #lineups header { flex-wrap: wrap; gap: 8px; }
-  #lu-kinds { margin: 0; max-width: 100%; }
-  #lu-maps { gap: 12px; padding-bottom: 24px; }
-  #lu-search { flex: 1 1 130px; width: auto; }
+/* Phones, upright and sideways. The same condition is in lineups.js (tight). */
+@media (max-width: 720px), (max-height: 520px) {
+  #lineups { padding: 10px max(10px, env(safe-area-inset-right)) max(10px, env(safe-area-inset-bottom)) max(10px, env(safe-area-inset-left)); gap: 10px; }
+  #lineups header { gap: 8px; } #lineups h2 { font-size: 20px; } .lu-ask { margin: 6px 0 !important; font-size: 26px !important; }
+  .round { width: 44px; height: 44px; }
+  #lu-title { flex: 1; min-width: 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  #lu-kinds { margin: 0; } #lu-kinds button { justify-content: center; gap: 4px; min-height: 38px; padding: 0 7px; }
+  [data-screen=maps] #lu-back, [data-screen=map] #lu-search, .lu-above { display: none; }
+  #lu-search { flex: 1; width: auto; } #lu-search:focus-within { width: auto; } #lu-find { font-size: 16px; }
+  #lineups > #lu-found { position: fixed; left: 10px; right: 10px; top: 70px; width: auto; max-height: calc(100dvh - 80px); border-radius: 26px; background: #161d33; -webkit-backdrop-filter: none; backdrop-filter: none; }
+  #lu-maps { gap: 12px; padding-bottom: 20px; } .lu-pick { padding: 12px 10px 10px; border-radius: 30px; }
+  .lu-body { gap: 10px; } #lu-side { padding: 14px; border-radius: 28px; gap: 10px; }
+  :is(.lu-pin, .lu-to, .lu-spawn) { scale: calc(.76 / var(--z, 1)); } .lu-name { scale: calc(.82 / var(--z, 1)); }
+  #lu-zoom { left: 6px; bottom: 6px; } #lu-zoom button { width: 42px; height: 42px; }
 }
+@media (max-width: 720px) and (orientation: portrait) {
+  #lineups header { flex-wrap: wrap; } #lu-kinds { order: 9; flex: 1 0 100%; } #lu-kinds button { flex: 1; }
+  #lu-frame { flex: 0 0 min(100vw - 20px, 48dvh); width: 100%; } #lu-side { flex: 1 1 0; }
+}
+@media (max-height: 520px) and (orientation: landscape) { .lu-body { flex-direction: row; } #lu-side { flex: none; width: 46vw; } }
+/* Upright, the video keeps its whole picture. */
+@media (max-aspect-ratio: 1) { .lu-cinema video { object-fit: contain; } .lu-say { bottom: 12%; padding: 12px 20px 14px; } .lu-say small { font-size: 14px; } }

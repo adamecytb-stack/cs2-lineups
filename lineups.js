@@ -1,3 +1,4 @@
+const tight = k => matchMedia('(max-width: 720px), (max-height: 520px)').matches ? k : 1;
 // CS2 lineups: pick a map and a side, tap the spot where you stand, see where it goes, where to aim and how to throw.
 const luEl = $('#lineups'), luMap = $('#lu-map'), luSide = $('#lu-side'), luPanel = $('#lu-panel');
 const KIND = { smoke: 'Smoke', flash: 'Flash', molotov: 'Molotov', he: 'HE' };
@@ -78,13 +79,13 @@ const inPlace = (i, L) => L.filter(l => l.p.includes(i)).length;
 
 // Lineups of one kind that are thrown from the same place share a bubble. Bubbles that would overlap are pushed apart.
 function groups() {
-  const size = (luMap.clientWidth || 700) * lu.gz, near = 30 / size, out = [];
+  const size = (luMap.clientWidth || 700) * lu.gz, near = 30 * tight(.76) / size, out = [];
   for (const l of shown()) {
     let g = out.find(g => g.k === l.k && Math.hypot(g.x - l.a[0], g.y - l.a[1]) < near);
     if (!g) out.push(g = { k: l.k, x: l.a[0], y: l.a[1], list: [] });
     g.list.push(l); g.x = g.list.reduce((s, q) => s + q.a[0], 0) / g.list.length; g.y = g.list.reduce((s, q) => s + q.a[1], 0) / g.list.length;
   }
-  return spread(out, 47 / size, 24 / size);
+  return spread(out, 47 * tight(.76) / size, 24 * tight(.76) / size);
 }
 function spread(out, gap, edge) {
   for (let n = 0; n < 80; n++) for (let i = 0; i < out.length; i++) for (let j = i + 1; j < out.length; j++) {
@@ -180,7 +181,7 @@ function drawNames(box) {
   luMap.classList.toggle('naming', on && !lu.tap);
   if (on) places.map((p, i) => ({ p, i, n: inPlace(i, L) })).filter(x => !lu.tap || x.i === lu.place).sort((a, b) => !!b.n - !!a.n || wide(a.p) - wide(b.p) || b.n - a.n).forEach(({ p, i, n }) => {
     // Names that would cover a more useful one wait until you zoom in.
-    const w = (p.n.length * (lu.ga ? 8 : 7.6) + (n ? 46 : 22) + (lu.ga ? 6 : 0)) / size / 2, h = 17 / size, free = ([x, y]) => !put.some(q => Math.abs(q.x - x) < q.w + w && Math.abs(q.y - y) < q.h + h);
+    const w = (p.n.length * (lu.ga ? 8 : 7.6) + (n ? 46 : 22) + (lu.ga ? 6 : 0)) * tight(.82) / size / 2, h = 17 * tight(.82) / size, free = ([x, y]) => !put.some(q => Math.abs(q.x - x) < q.w + w && Math.abs(q.y - y) < q.h + h);
     // Names with throws may move a little to fit.
     const home = turned(p.l, lu.ga), spot = SHIFT.slice(0, n ? 99 : 1).map(([a, b]) => [Math.max(w - ox, Math.min(1 - w + ox, home[0] + a * w)), Math.max(h - oy, Math.min(1 - h + oy, home[1] + b * h * 1.05))]).find(free);
     if (!spot) return;
@@ -195,7 +196,7 @@ function drawNames(box) {
 function drawSpawns(box) {
   const keep = keeper(luKeep.spawn, box);
   if (lu.mode === 'insta') {
-    const size = (luMap.clientWidth || 700) * lu.gz, L = sameSide(), all = spread(mySpawns().map(s => ({ s, x: s.a[0], y: s.a[1] })), 45 / size, 23 / size);
+    const size = (luMap.clientWidth || 700) * lu.gz, L = sameSide(), all = spread(mySpawns().map(s => ({ s, x: s.a[0], y: s.a[1] })), 45 * tight(.76) / size, 23 * tight(.76) / size);
     for (const { s, x, y } of all) {
       if (lu.spawn && lu.spawn !== s.id) continue;
       const b = at(keep.get(s.id, () => { const e = el('button', 'lu-spawn'); e.append(el('span', '', s.id.replace(/\D/g, ''))); return e; }), [x, y]);
