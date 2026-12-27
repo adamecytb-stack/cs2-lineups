@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#0b0b0d">
+<title>CS2 lineups</title>
+<link rel="icon" href="nades/smoke.png">
+<link rel="apple-touch-icon" href="nades/smoke.png">
+<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="site.css">
+</head>
+<body class="view">
+<svg width="0" height="0" aria-hidden="true" class="defs">
+  <symbol id="i-shot" viewBox="0 0 24 24"><path d="M8.300 6.500 9.400 4.900c.3-.5.8-.7 1.300-.7h2.600c.5 0 1 .2 1.300.7l1.100 1.600h2.200A2.600 2.600 0 0 1 20.500 9.100v7.800a2.600 2.600 0 0 1-2.600 2.600H6.100a2.600 2.600 0 0 1-2.600-2.600V9.100a2.600 2.600 0 0 1 2.600-2.600z"/><circle cx="12" cy="12.800" r="3.500"/></symbol>
+  <symbol id="i-play" viewBox="0 0 24 24"><path class="solid" d="M8 5.300v13.400c0 .7.7 1.100 1.300.8l10.700-6.700a.95.95 0 0 0 0-1.600L9.300 4.500C8.700 4.200 8 4.600 8 5.300z"/></symbol>
+  <symbol id="i-star" viewBox="0 0 24 24"><path d="M12 3.600l2.600 5.300 5.800.8-4.200 4.100 1 5.800-5.200-2.700-5.200 2.700 1-5.800-4.200-4.100 5.800-.8z"/></symbol>
+  <symbol id="i-left" viewBox="0 0 24 24"><path d="M14.500 5.500 8 12l6.500 6.500"/></symbol>
+  <symbol id="i-right" viewBox="0 0 24 24"><path d="M9.500 5.500 16 12l-6.500 6.500"/></symbol>
+  <symbol id="i-find" viewBox="0 0 24 24"><circle cx="10.800" cy="10.800" r="6.300"/><path d="M15.500 15.500 20 20"/></symbol>
+  <symbol id="i-minus" viewBox="0 0 24 24"><path d="M6 12h12"/></symbol>
+  <symbol id="i-plus" viewBox="0 0 24 24"><path d="M6 12h12M12 6v12"/></symbol>
+  <symbol id="i-close" viewBox="0 0 24 24"><path d="M6.500 6.500l11 11M17.500 6.500l-11 11"/></symbol>
+</svg>
+<section id="lineups" role="dialog" aria-label="CS2 lineups" data-screen="maps" hidden inert>
+  <div id="lu-glow" aria-hidden="true"></div>
+  <header>
+    <button id="lu-back" class="round glass" aria-label="Back"><svg><use href="#i-left"/></svg></button>
+    <h2 id="lu-title">CS2 lineups</h2>
+    <div id="lu-side-pick" class="glass" role="group" aria-label="Side"><button data-side="T">T</button><button data-side="CT">CT</button></div>
+    <div id="lu-kinds" class="glass" role="group" aria-label="Grenade">
+      <button data-kind="all"><span>All</span><small></small></button>
+      <button data-kind="smoke"><img src="nades/smoke.png" alt=""><span>Smoke</span><small></small></button>
+      <button data-kind="flash"><img src="nades/flash.png" alt=""><span>Flash</span><small></small></button>
+      <button data-kind="molotov"><img src="nades/molotov.png" alt=""><span>Molotov</span><small></small></button>
+      <button data-kind="he"><img src="nades/he.png" alt=""><span>HE</span><small></small></button>
+      <button data-kind="star"><svg><use href="#i-star"/></svg><span>Mine</span><small></small></button>
+    </div>
+    <label id="lu-search" class="glass"><svg><use href="#i-find"/></svg><input id="lu-find" type="text" placeholder="Search" aria-label="Search lineups" autocomplete="off" autocorrect="off" spellcheck="false"><button id="lu-clear" aria-label="Clear" hidden><svg><use href="#i-close"/></svg></button></label>
+  </header>
+  <div id="lu-found" class="glass" aria-label="Results" inert></div>
+  <h2 class="lu-ask">Pick a map</h2>
+  <div id="lu-maps"></div>
+  <div class="lu-body">
+    <div id="lu-frame"><div id="lu-map"><div class="lu-clip"><img id="lu-radar" alt=""></div><svg id="lu-areas" viewBox="0 0 1000 1000" aria-hidden="true"></svg><svg id="lu-lines" viewBox="0 0 1000 1000" aria-hidden="true"></svg><div id="lu-pins"></div></div><button id="lu-north" class="glass" aria-label="Turn the map straight again"><svg viewBox="0 0 24 24"><path d="M12 2l4.500 10h-9z" fill="#ff453a"/><path d="M12 22l4.500-10h-9z" fill="#fff"/></svg></button><div id="lu-zoom" class="glass" role="group" aria-label="Zoom"><button id="lu-more" aria-label="Zoom in"><svg><use href="#i-plus"/></svg></button><button id="lu-less" aria-label="Zoom out" disabled><svg><use href="#i-minus"/></svg></button></div><div id="lu-sky" hidden><i></i><span class="lu-way"></span><p id="sky-tip" class="glass">Tap Explore in 3D and let it load, then tap Show my spot</p><div id="sky-bar" class="glass" role="group" aria-label="Camera"><button id="sky-down" aria-label="Lower"><svg><use href="#i-minus"/></svg></button><button id="sky-spot">Show my spot</button><button id="sky-up" aria-label="Higher"><svg><use href="#i-plus"/></svg></button><button id="sky-close" aria-label="Back to the map"><svg><use href="#i-close"/></svg></button></div></div></div>
+    <aside id="lu-side" class="glass"><div id="lu-mode" role="group" aria-label="View"><button data-mode="from">I stand</button><button data-mode="to">It lands</button><button data-mode="insta">Instant</button></div><div id="lu-panel"></div></aside>
+  </div>
+  <button id="lu-big" hidden aria-label="Close the photo"><img alt="What you see when you aim"><i></i></button>
+</section>
+<script src="app.js"></script>
+<script src="lineups.js"></script>
+<script>addEventListener('keydown', e => { if (!e.metaKey && !e.ctrlKey && !e.altKey) lineupsKey(e); }); lineups(true);</script>
+</body>
+</html>

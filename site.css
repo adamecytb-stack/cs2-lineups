@@ -1,0 +1,13 @@
+/* On its own page the lineups are the whole screen. */
+#lineups { background: radial-gradient(120% 90% at 50% 0, #1c2742, #0b0d16 70%); border-radius: 0 !important; -webkit-backdrop-filter: none; backdrop-filter: none; padding-bottom: max(20px, env(safe-area-inset-bottom)); }
+.view { height: 100dvh; }
+[data-screen=maps] #lu-back { visibility: hidden; }
+/* Phones: the video keeps its whole picture when you hold the phone upright. */
+@media (max-aspect-ratio: 1) { .lu-cinema video { object-fit: contain; } .lu-say { bottom: 12%; padding: 12px 20px 14px; } .lu-say small { font-size: 14px; } }
+@media (max-width: 720px) {
+  #lineups { padding: 10px 10px max(10px, env(safe-area-inset-bottom)); gap: 10px; }
+  #lineups header { flex-wrap: wrap; gap: 8px; }
+  #lu-kinds { margin: 0; max-width: 100%; }
+  #lu-maps { gap: 12px; padding-bottom: 24px; }
+  #lu-search { flex: 1 1 130px; width: auto; }
+}
